@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142235">
+<title>على الهواء | لغتي الجميلة – الصف السادس</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- أيقونات الواجهة (مضمّنة محليًا) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></symbol>
+    <symbol id="i-zin" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/></symbol>
+    <symbol id="i-zout" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-spk" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.600 5.700 21.100l1.500-7L2 9.300l7-.8z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+<div id="stage">
+
+<!-- ======================= الشريحة 1 — افتتاح البث والترحيب ======================= -->
+<section class="slide" data-n="1" data-quiet="1">
+  <img class="bg" src="assets/bg/Broadcast_Studio.jpg" alt="">
+  <div class="logo-on"><span class="live">على الهواء</span><h1>على الهواء</h1><p>سؤالٌ بذكاء… وحوارٌ بارتقاء.</p></div>
+  <button class="btn mar layer" style="left:670px;top:756px" data-go="2"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>بدء الحصة</button>
+  <img class="layer" src="assets/bayan/Bayan_Character.png" alt="" style="left:0;top:112px;height:722px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.5))">
+</section>
+
+<!-- ======================= الشريحة 2 — السلام الملكي ======================= -->
+<section class="slide" data-n="2" data-reset="1">
+  <img class="bg" src="assets/bg/Broadcast_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon navy" style="right:50%;transform:translateX(50%);top:86px;white-space:nowrap">السلام الملكي</div>
+  <div class="vframe" style="left:340px;top:176px;width:920px;height:518px">
+    <video id="anthem" src="videos/Royal_Anthem_Flag.mp4" preload="metadata" playsinline poster="assets/ui/flag_poster.jpg"></video>
+  </div>
+  <div class="layer" style="left:0;right:0;top:716px;display:flex;justify-content:center;gap:34px">
+    <button class="btn" id="anthemPlay"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>تشغيل</button>
+    <button class="btn mar" id="anthemStop"><svg viewBox="0 0 24 24"><use href="#i-stop"/></svg>إيقاف</button>
+  </div>
+</section>
+
+<!-- ======================= الشريحة 3 — كلمة ترحيبية ======================= -->
+<section class="slide" data-n="3">
+  <img class="bg" src="assets/bg/Broadcast_Studio.jpg" alt="">
+  <div class="welcome-t">
+    <div class="orn"><i></i><img src="assets/icons/mic.png" alt=""><i></i></div>
+    <h1>نرحّب بكنّ</h1>
+    <p class="wsub">يا إعلاميات المستقبل</p>
+    <p class="wsub2">في حصة جديدة من لغتي الجميلة</p>
+  </div>
+</section>
+
+<!-- ======================= الشريحة 4 — القوانين الصفية ======================= -->
+<section class="slide" data-n="4">
+  <img class="bg" src="assets/bg/Interview_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/icons/checklist.png" alt="">القوانين الصفية</div>
+  <div class="rules">
+    <div class="rule"><div class="ic"><img src="assets/icons/ear.png" alt=""></div><b>أنصت باهتمام.</b></div>
+    <div class="rule"><div class="ic"><img src="assets/icons/two_talk.png" alt=""></div><b>أستأذن قبل الحديث.</b></div>
+    <div class="rule"><div class="ic"><img src="assets/icons/two_bubbles.png" alt=""></div><b>أحترم آراء الآخرين.</b></div>
+    <div class="rule"><div class="ic"><img src="assets/icons/chat_bubbles.png" alt=""></div><b>أشارك بفاعلية.</b></div>
+    <div class="rule"><div class="ic"><img src="assets/icons/group_table.png" alt=""></div><b>أتعاون مع مجموعتي.</b></div>
+    <div class="rule"><div class="ic">
+      <svg viewBox="0 0 120 120"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBD9AE"/><stop offset=".55" stop-color="#C5A46D"/><stop offset="1" stop-color="#A98547"/></linearGradient><radialGradient id="cf" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#E7DCC4"/></radialGradient></defs>
+        <circle cx="60" cy="64" r="50" fill="#5A2539" opacity=".25"/><circle cx="60" cy="60" r="52" fill="url(#gg)"/><circle cx="60" cy="60" r="43" fill="url(#cf)"/>
+        <g stroke="#78364D" stroke-width="4" stroke-linecap="round"><path d="M60 22v8M60 90v8M22 60h8M90 60h8"/></g>
+        <path d="M60 60V36M60 60l18 10" stroke="#142235" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="60" cy="60" r="5" fill="#78364D"/></svg></div><b>ألتزم بالوقت.</b></div>
+  </div>
+</section>
+
+<!-- ======================= الشريحة 5 — ذاكرة الإعلامية ======================= -->
+<section class="slide" data-n="5" data-eval="تشخيصي" data-page="ص152-153" data-reset="1" data-strat="المناقشة النشطة" data-skill="استرجاع المعلومات">
+  <img class="bg" src="assets/bg/Broadcast_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/icons/brain_search.png" alt="">ذاكرة الإعلامية</div>
+  <button class="bookbtn" style="left:64px;top:96px" data-book="p152"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg>الكتاب المدرسي - ص<bdi dir="ltr">152-153</bdi></button>
+  <div class="cols3">
+    <div class="panel stage-card"><div class="no">1</div><div class="nm">مرحلة الإعداد والجمع والتنظيم في المنزل</div>
+      <div class="qtxt">ماذا أفعل في مرحلة الإعداد والجمع والتنظيم؟</div>
+      <div class="rv"><div class="cover"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div class="ans atxt">أقرأ الكتاب جيدًا، وأدون أهم أفكاره ومحتوياته، وأجمع معلومات حوله، ثم أتدرب على إلقائها دون النظر في المكتوب.</div></div></div>
+    <div class="panel stage-card"><div class="no">2</div><div class="nm">مرحلة التقديم في الصف</div>
+      <div class="qtxt">كيف أقدم عرضي أمام صفي؟</div>
+      <div class="rv"><div class="cover"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div class="ans atxt">أقف أمام صفي بثقة، وأعرض تقديمي مع مراعاة مهارات التقديم التي اكتسبتها.</div></div></div>
+    <div class="panel stage-card"><div class="no">3</div><div class="nm">مرحلة التقويم وأخذ الآراء</div>
+      <div class="qtxt">ماذا أفعل بعد تقديم العرض؟</div>
+      <div class="rv"><div class="cover"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div class="ans atxt">أستمع إلى آراء معلمي وزملائي، وأطور من تقديمي الشفهي مستقبلًا.</div></div></div>
+  </div>
+  <div class="panel maroon bridge"><img src="assets/icons/two_bubbles.png" alt=""><span>هل يختلف تقديم عرض شفهي عن إجراء حوار مع شخص آخر؟</span></div>
+</section>
+
+<!-- ======================= الشريحة 6 — دقيقة الإملاء ======================= -->
+<section class="slide" data-n="6" data-eval="تشخيصي" data-strat="الإملاء الاختباري" data-skill="الكتابة الإملائية">
+  <img class="bg" src="assets/bg/Interview_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="dictation"><img class="bigicon" src="assets/icons/notebook_pen.png" alt="" style="height:300px;margin:0 auto 6px"><h1>دقيقة الإملاء</h1></div>
+</section>
+
+<!-- ======================= الشريحة 7 — المصححة الصغيرة ======================= -->
+<section class="slide" data-n="7" data-eval="تكويني" data-reset="1" data-strat="التقويم الذاتي" data-skill="التدقيق الإملائي">
+  <img class="bg" src="assets/bg/Broadcast_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/icons/checklist.png" alt="">المصححة الصغيرة</div>
+  <div class="panel" style="left:110px;right:110px;top:206px;height:290px;display:flex;align-items:center;justify-content:center;padding:20px 40px">
+    <div class="sentence">محمد <span class="mark">بن</span> سلمان قائدٌ طموحٌ، <span class="mark">يؤمن</span> بأهمية التعليم.</div></div>
+  <div class="layer" style="left:110px;right:110px;top:540px;display:grid;grid-template-columns:1fr 1fr;gap:30px">
+    <div class="panel navy note rv dk" style="position:relative;padding:14px 24px"><div style="display:flex;gap:14px;align-items:center;margin-bottom:6px"><span class="chip">بن</span></div><div class="cover" style="min-height:70px"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div class="ans">تُحذف ألف (ابن) إذا وقعت بين علمين، والثاني أبٌ للأول.</div></div>
+    <div class="panel navy note rv dk" style="position:relative;padding:14px 24px"><div style="display:flex;gap:14px;align-items:center;margin-bottom:6px"><span class="chip">يؤمن</span></div><div class="cover" style="min-height:70px"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div class="ans">الهمزة المتوسطة تُكتب على واو؛ لأنها ساكنة وقبلها حرف مضموم.</div></div>
+  </div>
+</section>
+
+<!-- ======================= الشريحة 8 — تحدي المهارات النحوية ======================= -->
+<section class="slide" data-n="8" data-eval="تشخيصي" data-reset="1" data-strat="التعلم باللعب" data-skill="الاستدعاء النحوي">
+  <img class="bg" src="assets/bg/Grammar_Challenge.jpg" alt="">
+  <div class="challenge-screen">
+    <div class="cs-top">
+      <span class="chip" id="g8chip">التحدي الأول</span>
+      <span class="cs-state" id="g8state"></span>
+      <div style="display:flex;gap:10px">
+        <button class="mini" id="g8reveal"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg>الإجابة</button>
+        <button class="mini dk" id="g8next">التحدي الثاني</button>
+        <button class="mini dk" id="g8reset"><svg viewBox="0 0 24 24"><use href="#i-replay"/></svg>جرس جديد</button>
+      </div>
+    </div>
+    <div class="cs-main">
+      <div class="cs-q" id="g8q">ما عمل كان وأخواتها؟</div>
+      <div class="cs-a stp" id="g8a">ترفع المبتدأ ويسمى اسمها، وتنصب الخبر ويسمى خبرها.</div>
+    </div>
+  </div>
+  <img class="layer" src="assets/bayan/pose_challenge.png" alt="" style="left:1384px;top:92px;height:372px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))">
+  <!-- منصات المجموعات -->
+  <div class="hotspot bell" data-g="1" style="left:121px"><div class="glow"></div><div class="gl">المجموعة ١</div></div>
+  <div class="hotspot bell" data-g="2" style="left:409px"><div class="glow"></div><div class="gl">المجموعة ٢</div></div>
+  <div class="hotspot bell" data-g="3" style="left:678px"><div class="glow"></div><div class="gl">المجموعة ٣</div></div>
+  <div class="hotspot bell" data-g="4" style="left:940px"><div class="glow"></div><div class="gl">المجموعة ٤</div></div>
+  <div class="hotspot bell" data-g="5" style="left:1227px"><div class="glow"></div><div class="gl">المجموعة ٥</div></div>
+</section>
+
+<!-- ======================= الشريحة 9 — تحدي الإعراب ======================= -->
+<section class="slide" data-n="9" data-eval="تكويني" data-skill="التحليل النحوي" data-reset="1" data-strat="التعلم باللعب">
+  <img class="bg" src="assets/bg/Grammar_Challenge.jpg" alt="">
+  <div class="challenge-screen">
+    <div class="cs-top">
+      <span class="chip">تحدي الإعراب</span>
+      <span class="cs-state" id="g9state"></span>
+      <div style="display:flex;gap:10px">
+        <button class="mini" id="g9ok"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>تأكيد الإجابة</button>
+        <button class="mini dk" id="g9other"><svg viewBox="0 0 24 24"><use href="#i-replay"/></svg>مجموعة أخرى</button>
+        <button class="mini dk" id="g9reveal"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg>الإعراب</button>
+      </div>
+    </div>
+    <div class="cs-main" style="gap:8px">
+      <div class="cs-q" style="font-size:68px">صار الطالبان مجتهدَين.</div>
+      <div id="g9lines" style="display:flex;flex-direction:column;gap:6px">
+        <div class="ir stp"><b>صار:</b> فعل ماضٍ ناقص ناسخ مبني على الفتح.</div>
+        <div class="ir stp"><b>الطالبان:</b> اسم صار مرفوع وعلامة رفعه الألف؛ لأنه مثنى.</div>
+        <div class="ir stp"><b>مجتهدَين:</b> خبر صار منصوب وعلامة نصبه الياء؛ لأنه مثنى.</div>
+      </div>
+    </div>
+  </div>
+  <div class="hotspot bell" data-g="1" style="left:121px"><div class="glow"></div><div class="gl">المجموعة ١</div></div>
+  <div class="hotspot bell" data-g="2" style="left:409px"><div class="glow"></div><div class="gl">المجموعة ٢</div></div>
+  <div class="hotspot bell" data-g="3" style="left:678px"><div class="glow"></div><div class="gl">المجموعة ٣</div></div>
+  <div class="hotspot bell" data-g="4" style="left:940px"><div class="glow"></div><div class="gl">المجموعة ٤</div></div>
+  <div class="hotspot bell" data-g="5" style="left:1227px"><div class="glow"></div><div class="gl">المجموعة ٥</div></div>
+</section>
+
+<!-- ======================= الشريحة 10 — التقنية تصنع المستقبل ======================= -->
+<section class="slide" data-n="10" data-strat="القراءة الموجهة" data-steps="1" data-reset="1" data-skill="القراءة والفهم">
+  <img class="bg" src="assets/bg/Technology_Interview.jpg" alt="">
+  <span class="linkchip" style="left:50px;top:96px">الربط بمادة المهارات الرقمية</span>
+  <div class="panel article" id="article">
+    <div class="pg" data-h="1">
+    <h2>التقنية تصنع المستقبل</h2>
+    <p>في صباح يومٍ مشرق، قررت جماعة الصحافة المدرسية إجراء مقابلة مع مسؤول النادي التقني؛ للتعرف على دور التقنية في تطوير التعليم.</p>
+    <p>استقبل المسؤول فريق الصحافة بابتسامة، وبدأت الطالبة سارة المقابلة قائلة:</p>
+    <p class="dl">السلام عليكم ورحمة الله وبركاته، نشكرك على استقبالنا، ونود أن نتعرف على أهمية التقنية في حياتنا المدرسية.</p>
+    <p class="dl">أجاب المسؤول: أصبحت التقنية جزءًا مهمًا من التعليم، فهي تساعد الطالبات على البحث عن المعلومات، وتنمية مهارات التفكير والإبداع، وتتيح لهن التعلم بطرق متنوعة.</p>
+    </div>
+    <div class="pg stp" data-s="1">
+    <p class="dl">سألته سارة: ما أبرز المشروعات التقنية التي يقدمها النادي؟</p>
+    <p class="dl">أجاب: نعمل على تنفيذ مشروعات ابتكارية، مثل الروبوتات التعليمية والتطبيقات الذكية، ونشجع الطالبات على تحويل أفكارهن إلى مشروعات واقعية.</p>
+    <p class="dl">ثم سألت: كيف يمكن للطالبة أن تستفيد من التقنية دون أن تسيء استخدامها؟</p>
+    <p class="dl">قال: عليها أن تستخدمها فيما ينفع، وأن تتحقق من صحة المعلومات، وتحافظ على خصوصيتها، وتوازن بين التعلم واستخدام الأجهزة.</p>
+    <p>وفي ختام المقابلة، شكرت سارة المسؤول على وقته وإجاباته، وعادت إلى فريقها وهي تحمل أفكارًا جديدة عن أهمية التقنية في صناعة المستقبل.</p>
+    </div>
+  </div>
+  <button class="btn mar sm stepbtn" style="left:56px;bottom:auto;top:620px;transform:none"><svg viewBox="0 0 24 24"><use href="#i-next"/></svg>المتابعة</button>
+  <button class="btn navy sm layer" id="zoomOpen" style="left:56px;top:710px"><svg viewBox="0 0 24 24"><use href="#i-zin"/></svg>تكبير النص</button>
+  <div class="zoombox" id="zoombox"><div class="sheet" id="zoomsheet"></div><button class="ibtn x" id="zoomClose"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+</section>
+
+<!-- ======================= الشريحة 11 — تحدي الفهم القرائي ======================= -->
+<section class="slide" data-n="11" data-strat="فكر-زاوج-شارك" data-eval="تكويني" data-skill="الاستنتاج والنقد والتفكير الإبداعي" data-reset="1">
+  <img class="bg" src="assets/bg/Interview_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/icons/book_search.png" alt="">تحدي الفهم القرائي</div>
+  <img class="layer" src="assets/bayan/pose_think.png" alt="" style="left:26px;top:320px;height:470px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))">
+  <div class="panel lvl" style="top:176px"><div class="qtxt">لماذا قررت جماعة الصحافة المدرسية إجراء المقابلة؟</div>
+    <div class="rv"><div class="cover"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div class="ans atxt">للتعرف على دور التقنية في تطوير التعليم.</div></div></div>
+  <div class="panel lvl" style="top:326px"><div class="qtxt">ما الصفات التي نستنتجها من طريقة سارة في إجراء المقابلة؟</div>
+    <div class="rv"><div class="cover"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div class="ans atxt">الأدب، وحسن الاستماع، وتنظيم الأسئلة، واحترام الضيف.</div></div></div>
+  <div class="panel lvl" style="top:476px"><div class="qtxt">هل يكفي امتلاك الأجهزة التقنية لتحقيق تعلم أفضل؟ ولماذا؟</div>
+    <div class="rv"><div class="cover"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div class="ans atxt" style="font-size:25px">لا؛ لأن الاستفادة من التقنية تتطلب استخدامها فيما ينفع، والتحقق من المعلومات، والمحافظة على الخصوصية، والتوازن في استخدام الأجهزة.</div></div></div>
+  <div class="panel navy enr" style="left:215px;width:664px;top:628px"><span class="star"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+    <div><div class="qtxt">ما أبرز المشروعات التي يقدمها النادي التقني؟</div>
+    <div class="rv dk"><div class="cover"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div class="ans" style="color:var(--gold-l);font-weight:700">الروبوتات التعليمية والتطبيقات الذكية.</div></div></div></div>
+  <div class="panel navy enr" style="left:898px;right:60px;top:628px"><span class="star"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+    <div><div class="qtxt">لو كنتِ مكان سارة، فما السؤال الذي ستضيفينه إلى المقابلة؟</div></div></div>
+</section>
+
+<!-- ======================= الشريحة 12 — لقاء من الواقع ======================= -->
+<section class="slide" data-n="12" data-skill="الملاحظة والاستنتاج" data-reset="1" data-strat="التعلم بالنمذجة">
+  <img class="bg" src="assets/bg/Broadcast_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/icons/two_mics.png" alt="">لقاء من الواقع</div>
+  <div class="vwrap" id="vwrap">
+    <div class="vframe" style="left:0;top:0;width:880px;height:495px">
+      <video id="crown" src="videos/Crown_Prince_Interview.mp4" preload="metadata" playsinline poster="assets/ui/crown_poster.jpg"></video>
+      <span class="vtag">مقابلة تلفزيونية</span>
+    </div>
+    <div style="position:absolute;left:0;top:520px;width:880px;display:flex;justify-content:center;gap:18px">
+      <button class="btn sm" id="crPlay"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg>تشغيل</button>
+      <button class="btn sm mar" id="crStop"><svg viewBox="0 0 24 24"><use href="#i-pause"/></svg>إيقاف</button>
+      <button class="btn sm navy" id="crReplay"><svg viewBox="0 0 24 24"><use href="#i-replay"/></svg>إعادة العرض</button>
+    </div>
+  </div>
+  <div class="panel q3 stp" id="q3">
+    <div class="qr"><i>1</i><span>ما نوع التواصل الذي شاهدتِه؟</span></div>
+    <div class="qr"><i>2</i><span>من الذي يطرح الأسئلة؟</span></div>
+    <div class="qr"><i>3</i><span>من الذي يجيب عنها؟</span></div>
+    <div class="rv"><div class="cover"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div class="ans atxt" style="font-size:36px">مقابلة شفهية بين محاور وضيف.</div></div>
+  </div>
+</section>
+
+<!-- ======================= الشريحة 13 — لو كنتِ مكان المذيعة ======================= -->
+<section class="slide" data-n="13" data-stagger="1.3" data-strat="العصف الذهني" data-skill="التفكير الإبداعي" data-steps="1" data-reset="1">
+  <img class="bg" src="assets/bg/Interview_Studio.jpg" alt=""><div class="shade"></div>
+  <span class="linkchip" style="left:64px;top:98px">الربط: الوطن ورؤية المملكة 2030</span>
+  <img class="layer" src="assets/bayan/pose_question.png" alt="" style="left:60px;top:150px;height:640px;filter:drop-shadow(0 12px 12px rgba(0,0,0,.5))">
+  <div class="panel askq" style="left:400px;right:64px;top:150px;width:auto"><div class="qtxt">لو أجريتِ مقابلة مع سمو ولي العهد بوصفكِ إعلامية، فما السؤال الذي ستوجهينه إليه؟</div></div>
+  <div class="samples" style="left:400px;right:64px;top:370px">
+    <div class="panel navy sample stp" data-s="1" data-n="1">كيف تسهم رؤية المملكة 2030 في تطوير التعليم والاقتصاد؟</div>
+    <div class="panel navy sample stp" data-s="1" data-n="2">ما المهارات التي يحتاج إليها الطالب السعودي للمشاركة في بناء مستقبل وطنه؟</div>
+    <div class="panel navy sample stp" data-s="1" data-n="3">ما تطلعات سموكم لمستقبل التعليم في المملكة؟</div>
+    <div class="panel navy sample stp" data-s="1" data-n="4">كيف يمكن للطلاب والطالبات الإسهام في تحقيق مستهدفات رؤية المملكة 2030؟</div>
+  </div>
+  <button class="btn mar stepbtn" style="left:1000px"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg>نماذج للأسئلة</button>
+</section>
+
+<!-- ======================= الشريحة 14 — اكتشاف عنوان الدرس ======================= -->
+<section class="slide" data-n="14" data-eval="قبلي" data-skill="الاستنتاج" data-steps="3" data-reset="1" data-strat="التنبؤ">
+  <img class="bg" src="assets/bg/Broadcast_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="discover" style="top:92px"><div class="q">ماذا تتوقعين أن يكون عنوان درسنا اليوم؟</div></div>
+  <div class="titlecard stp" data-s="1" style="top:206px;padding:10px 30px;left:360px;right:360px"><small>التواصل الشفهي</small><b style="font-size:62px">إجراء مقابلة شفهية</b></div>
+  <div class="objhead stp" data-s="2" style="top:402px">في نهاية الحصة سأكون قادرة على أن:</div>
+  <div class="objs stp" data-s="2" style="top:448px">
+    <div class="obj"><i>1</i>أحدد مفهوم المقابلة الشفهية وأطرافها.</div>
+    <div class="obj"><i>2</i>أستنتج صفات المحاورة الناجحة.</div>
+    <div class="obj"><i>3</i>أميز بين الأسئلة المفتوحة والمغلقة.</div>
+    <div class="obj"><i>4</i>أصوغ أسئلة واضحة ومناسبة لموضوع المقابلة.</div>
+    <div class="obj"><i>5</i>أكمل مقابلة شفهية وفق عناصر الكتاب.</div>
+    <div class="obj"><i>6</i>أمثل مقابلة شفهية ملتزمة بآداب الحوار.</div>
+  </div>
+  <div class="panel maroon preq stp" data-s="3" style="top:672px;left:80px;right:80px">هل كل حديث بين شخصين يعد مقابلة شفهية؟ ولماذا؟</div>
+  <button class="btn mar stepbtn" style="bottom:34px"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg>إظهار</button>
+</section>
+
+<!-- ======================= الشريحة 15 — ما المقابلة الشفهية؟ ======================= -->
+<section class="slide" data-n="15" data-eval="تكويني" data-steps="2" data-reset="1" data-strat="الطريقة الاستقرائية" data-skill="الاستنتاج والتعميم">
+  <img class="bg" src="assets/bg/Interview_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/icons/mic.png" alt="">ما المقابلة الشفهية؟</div>
+  <img class="layer" src="assets/bayan/pose_explain.png" alt="" style="left:24px;top:372px;height:420px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))">
+  <img class="scene" src="assets/scenes/s_ask.png" alt="" style="left:230px;top:196px;width:560px">
+    <div class="panel navy" style="left:830px;right:64px;top:196px;height:140px;display:flex;align-items:center;justify-content:center;padding:0 30px"><div class="qtxt" style="font-size:36px;text-align:center">ما العناصر المشتركة بين المقابلتين اللتين شاهدناهما؟</div></div>
+  <div class="panel defcard stp" data-s="1" style="left:830px;right:64px;top:352px;height:250px;display:flex;align-items:center"><div style="width:100%;line-height:1.7">المقابلة الشفهية <span class="hl">حوار منظم بين محاور وضيف</span>، يهدف إلى الحصول على معلومات أو التعرف على الآراء والخبرات من خلال الأسئلة والإجابات.</div></div>
+  <div class="party stp" data-s="2" style="left:230px;right:64px;top:620px">
+    <div class="pt panel" style="position:relative;background:var(--maroon-grad);color:var(--ivory)"><b>المحاور</b>يدير الحوار ويطرح الأسئلة.</div>
+    <div class="pt panel" style="position:relative;background:var(--navy-grad);color:var(--ivory)"><b>الضيف</b>يجيب عنها ويشارك معلوماته وخبراته.</div>
+    <div class="pt panel" style="position:relative;background:var(--paper);color:var(--navy)"><b style="color:var(--maroon)">موضوع المقابلة</b>الفكرة التي يدور حولها الحوار.</div>
+  </div>
+  <button class="btn mar stepbtn" style="left:1190px;bottom:112px"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg>إظهار</button>
+</section>
+
+<!-- ======================= الشريحة 16 — أسرار الإعلامية الناجحة ======================= -->
+<section class="slide" data-n="16" data-strat="الاستقصاء الموجه" data-eval="تكويني" data-skill="الاستنتاج والتقويم" data-reset="1">
+  <img class="bg" src="assets/bg/Broadcast_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/icons/idea.png" alt="">أسرار الإعلامية الناجحة</div>
+  <div class="panel crit" style="left:44px;right:auto;top:182px;width:576px;height:618px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:10px;padding:16px 24px;min-height:0">
+    <div class="qtxt" style="font-size:38px;line-height:1.5">ماذا يحدث لو كان المحاور كثير المقاطعة ولا يمنح الضيف فرصة للإجابة؟</div>
+    <div class="rv"><div class="cover" style="min-height:220px"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div class="ans atxt" style="font-size:34px;line-height:1.6">يضعف الحوار، ولا يستطيع الضيف توضيح أفكاره، وقد يشعر بعدم الاحترام.</div></div>
+  </div>
+  <div class="traits" style="right:50px;top:182px;width:900px;gap:16px">
+    <div class="trait" style="height:304px"><div class="im"><img src="assets/scenes/s_prepare.png" alt=""></div><div class="lb"><span class="q">؟</span><span class="t">حسن الإعداد للمقابلة</span></div></div>
+    <div class="trait" style="height:304px"><div class="im"><img src="assets/icons/book_search.png" alt=""></div><div class="lb"><span class="q">؟</span><span class="t">سلامة اللغة</span></div></div>
+    <div class="trait" style="height:304px"><div class="im"><img src="assets/scenes/s_ask.png" alt=""></div><div class="lb"><span class="q">؟</span><span class="t">وضوح الأسئلة</span></div></div>
+    <div class="trait" style="height:304px"><div class="im"><img src="assets/scenes/s_listen.png" alt=""></div><div class="lb"><span class="q">؟</span><span class="t">حسن الاستماع</span></div></div>
+    <div class="trait" style="height:304px"><div class="im"><img src="assets/icons/two_talk.png" alt=""></div><div class="lb"><span class="q">؟</span><span class="t">عدم مقاطعة الضيف</span></div></div>
+    <div class="trait" style="height:304px"><div class="im"><img src="assets/icons/two_bubbles.png" alt=""></div><div class="lb"><span class="q">؟</span><span class="t">احترام الآراء</span></div></div>
+    <div class="trait" style="height:304px"><div class="im"><img src="assets/icons/hierarchy.png" alt=""></div><div class="lb"><span class="q">؟</span><span class="t">تنظيم الحوار</span></div></div>
+    <div class="trait" style="height:304px"><div class="im"><img src="assets/scenes/s_thanks.png" alt=""></div><div class="lb"><span class="q">؟</span><span class="t">شكر الضيف</span></div></div>
+  </div>
+</section>
+
+<!-- ======================= الشريحة 17 — الربط بالدين ومادة الدراسات الإسلامية ======================= -->
+<section class="slide" data-n="17" data-strat="المناقشة النشطة" data-eval="تكويني" data-skill="الربط بالقيم الإسلامية" data-reset="1">
+  <img class="bg" src="assets/bg/Broadcast_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/icons/book_search.png" alt="">حسن القول</div>
+  <span class="linkchip" style="left:64px;top:98px">الربط بالدين ومادة الدراسات الإسلامية</span>
+  <img class="layer" src="assets/bayan/pose_explain.png" alt="" style="left:24px;top:372px;height:420px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))">
+  <div class="panel navy verse" style="left:280px;right:64px;width:auto;top:192px;height:300px;padding:14px 26px;position:absolute"><small style="font-size:30px">قال تعالى:</small><div class="ay" style="font-size:62px">﴿وَقُولُوا لِلنَّاسِ حُسْنًا﴾</div><div class="sr" style="font-size:30px">البقرة: 83</div><div class="lk" style="font-size:30px">حسن الحديث، واحترام الضيف، واختيار الألفاظ المناسبة.</div></div>
+  <div class="panel crit" style="left:280px;right:64px;top:516px;height:274px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:10px;padding:16px 26px;min-height:0">
+    <div class="qtxt" style="font-size:34px">كيف تُحسن الإعلامية القول في مقابلتها؟</div>
+    <div class="rv"><div class="cover" style="min-height:90px"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div class="ans atxt" style="font-size:30px">تبدأ بالسلام والترحيب، وتحترم الضيف، وتختار ألفاظًا مناسبة في أسئلتها.</div></div>
+  </div>
+</section>
+
+
+<!-- ======================= الشريحة 17 — سؤال يفتح الحوار ======================= -->
+<section class="slide" data-n="18" data-strat="المقارنة والتصنيف" data-eval="تكويني" data-skill="التحليل والإبداع" data-steps="2" data-reset="1">
+  <img class="bg" src="assets/bg/Interview_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/ui/bubbles_open.png" alt="">سؤال يفتح الحوار</div>
+  <!-- الخطوتان 1-2: المقارنة -->
+  <div class="panel navy vs" data-h="2" style="right:70px;top:186px;height:412px"><h3 class="gold">السؤال المغلق</h3>
+    <ul><li>هل تحب القراءة؟</li><li>هل التقنية مفيدة؟</li><li>هل تحب عملك؟</li></ul></div>
+  <div class="panel maroon vs" data-h="2" style="left:70px;top:186px;height:412px"><h3>السؤال المفتوح</h3>
+    <ul><li>ما أثر القراءة في حياتك؟</li><li>كيف تسهم التقنية في تطوير التعليم؟</li><li>ما الذي دفعك إلى اختيار مهنتك؟</li></ul></div>
+  <div class="panel concl stp" data-h="2" data-s="1" style="right:70px;top:620px;background:var(--paper)">إجابته غالبًا <span class="hl">قصيرة أو محددة</span>، وقد يُستخدم لتأكيد معلومة.</div>
+  <div class="panel concl stp" data-h="2" data-s="1" style="left:70px;top:620px;background:var(--paper)">يمنح الضيف <span class="hl">مساحة للتعبير والشرح والتفصيل</span>، ويوسّع الحوار.</div>
+  <!-- الخطوة 3: التطبيق -->
+  <div class="stp" data-s="2" id="clsBox">
+    <div class="panel clsrow" data-ans="c" style="top:190px"><div class="qtxt">هل شاركتِ في الإذاعة المدرسية؟</div><button class="opt c">مغلق</button><button class="opt o">مفتوح</button><div class="fb"></div></div>
+    <div class="panel clsrow" data-ans="o" style="top:344px"><div class="qtxt">كيف أسهمت القراءة في تطوير مهاراتك؟</div><button class="opt c">مغلق</button><button class="opt o">مفتوح</button><div class="fb"></div></div>
+    <div class="panel clsrow" data-ans="c" style="top:498px"><div class="qtxt">هل أعددتِ أسئلتك قبل المقابلة؟</div><button class="opt c">مغلق</button><button class="opt o">مفتوح</button><div class="fb"></div></div>
+    <div class="panel navy oral" style="right:70px;top:190px;width:560px;height:456px"><div class="qtxt">من سؤال مغلق إلى سؤال مفتوح</div><div class="sen" style="color:var(--maroon)">هل تحبين المدرسة؟</div>
+      <div class="rv dk"><div class="cover"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div class="ans" style="color:var(--gold-l);font-size:32px;font-weight:800;text-align:center;line-height:1.55">السؤال المفتوح:<br>ما أكثر ما تحبينه في مدرستك؟ ولماذا؟</div></div></div>
+  </div>
+  <button class="btn mar stepbtn" style="bottom:106px"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg>إظهار</button>
+</section>
+
+<!-- ======================= الشريحة 18 — عناصر المقابلة الناجحة ======================= -->
+<section class="slide" data-n="19" data-eval="تكويني" data-skill="التنظيم والترتيب" data-page="ص154" data-reset="1" data-strat="التسلسل المنطقي">
+  <img class="bg" src="assets/bg/Broadcast_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/icons/hierarchy.png" alt="">عناصر المقابلة الناجحة</div>
+  <button class="bookbtn" style="left:64px;top:96px" data-book="p154"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg>الكتاب المدرسي - ص154</button>
+  <div class="seq" id="seq">
+    <div class="sq" data-ord="3"><div class="num"></div><img src="assets/icons/two_mics.png" alt=""><h4>إدارة المقابلة</h4><p>طرح الأسئلة، وحسن الاستماع، واحترام الضيف.</p></div>
+    <div class="sq" data-ord="1"><div class="num"></div><img src="assets/icons/checklist.png" alt=""><h4>قبل المقابلة</h4><p>تحديد الهدف، واختيار الضيف، وإعداد الأسئلة.</p></div>
+    <div class="sq" data-ord="4"><div class="num"></div><img src="assets/icons/ticket_check.png" alt=""><h4>ختام المقابلة</h4><p>تلخيص أبرز الأفكار عند الحاجة، وشكر الضيف.</p></div>
+    <div class="sq" data-ord="2"><div class="num"></div><img src="assets/icons/two_talk.png" alt=""><h4>افتتاح المقابلة</h4><p>السلام، والترحيب، والتعريف، والاستئذان.</p></div>
+  </div>
+  <div class="seqmsg" id="seqmsg"></div>
+</section>
+
+<!-- ======================= الشريحة 19 — على الهواء: المقابلة الحية ======================= -->
+<section class="slide" data-n="20" data-eval="تقويم الأداء" data-quiet="1" data-reset="1" data-strat="تمثيل الأدوار" data-skill="التحدث والتواصل">
+  <img class="bg" src="assets/bg/Interview_Studio.jpg" alt="">
+  <div class="live-tag">مباشر</div>
+  <div class="live-txt"><div class="on">على الهواء</div><h1>لقاء خاص</h1><h2>حوار حول المادة 34</h2></div>
+  <button class="ibtn sndbtn" id="sndbtn" aria-label="صوت"><svg viewBox="0 0 24 24"><use href="#i-spk"/></svg></button>
+</section>
+
+<!-- ======================= الشريحة 20 — عدسة التقييم ======================= -->
+<section class="slide" data-n="21" data-strat="التقويم بالأقران" data-eval="تكويني" data-skill="النقد والتقويم" data-steps="1" data-reset="1">
+  <img class="bg" src="assets/bg/Broadcast_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/ui/clip_mic.png" alt="">عدسة التقييم</div>
+  <div class="panel eval">
+    <div class="erow"><span>هل بدأت المذيعة بالسلام والترحيب؟</span><div class="st"><svg class="y" viewBox="0 0 24 24" fill="none" stroke="#F5F0E6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><svg class="n" viewBox="0 0 24 24" fill="none" stroke="#F5F0E6" stroke-width="3.4" stroke-linecap="round"><use href="#i-x"/></svg></div></div>
+    <div class="erow"><span>هل كانت الأسئلة واضحة ومناسبة؟</span><div class="st"><svg class="y" viewBox="0 0 24 24" fill="none" stroke="#F5F0E6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><svg class="n" viewBox="0 0 24 24" fill="none" stroke="#F5F0E6" stroke-width="3.4" stroke-linecap="round"><use href="#i-x"/></svg></div></div>
+    <div class="erow"><span>هل أنصتت للضيفة دون مقاطعة؟</span><div class="st"><svg class="y" viewBox="0 0 24 24" fill="none" stroke="#F5F0E6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><svg class="n" viewBox="0 0 24 24" fill="none" stroke="#F5F0E6" stroke-width="3.4" stroke-linecap="round"><use href="#i-x"/></svg></div></div>
+    <div class="erow"><span>هل اختتمت المقابلة بالشكر؟</span><div class="st"><svg class="y" viewBox="0 0 24 24" fill="none" stroke="#F5F0E6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><svg class="n" viewBox="0 0 24 24" fill="none" stroke="#F5F0E6" stroke-width="3.4" stroke-linecap="round"><use href="#i-x"/></svg></div></div>
+  </div>
+  <div class="panel navy reflect stp" data-s="1" style="left:70px;top:190px;width:600px;height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+    <img src="assets/bayan/pose_listen.png" alt="" style="height:270px;width:auto;margin:0 auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))">
+    <div style="font-size:35px;font-weight:800;line-height:1.55;text-align:center">ما أبرز نقطة قوة في المقابلة؟ وما الجانب الذي يمكن تطويره؟</div></div>
+  <button class="btn mar stepbtn" style="left:370px;bottom:106px"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg>السؤال</button>
+</section>
+
+<!-- ======================= الشريحة 21 — من الاستوديو إلى الكتاب ======================= -->
+<section class="slide" data-n="22" data-page="ص154" data-strat="التعلم التعاوني" data-skill="التواصل الشفهي">
+  <img class="bg" src="assets/bg/Interview_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/icons/book_search.png" alt="">من الاستوديو إلى الكتاب</div>
+  <div class="paper">
+    <div class="hd"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#E9D6A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-book"/></svg>إجراء مقابلة شفهية</div>
+    <div class="tx"><p>أجرى أحمد (ممثل فريق الصحافة) مقابلة صحفية مع (مسؤول النادي التقني في المدرسة).</p><p>أكمل المقابلة بالتعاون مع من بجواري، ثم نمثلها أمام صفنا.</p></div>
+  </div>
+  <div class="srcnote"><img src="assets/ui/clip_mic.png" alt=""></div>
+  <button class="bookbtn" style="left:135px;top:560px" data-book="p154"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg>الكتاب المدرسي - ص154</button>
+</section>
+
+<!-- ======================= الشريحة 22 — لنكمل المقابلة ======================= -->
+<section class="slide" data-n="23" data-eval="تكويني" data-skill="صياغة الأسئلة والتواصل" data-page="ص154" data-reset="1" data-strat="التعلم التعاوني">
+  <img class="bg" src="assets/bg/Broadcast_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/icons/two_talk.png" alt="">لنكمل المقابلة</div>
+  <div class="flow" style="top:182px">
+    <div class="fl"><i>1</i>السلام.</div>
+    <div class="fl"><i>2</i>التعريف بفريق الصحافة.</div>
+    <div class="fl"><i>3</i>الاستئذان لإجراء المقابلة.</div>
+    <div class="fl"><i>4</i>موافقة مسؤول النادي التقني.</div>
+    <div class="fl blanks"><div class="hh"><i>5</i>الفراغات الأربعة</div>
+      <div class="bgrid"><div class="bl"><em>أحمد:</em><s></s></div><div class="bl"><em>مسؤول النادي:</em><s></s></div><div class="bl"><em>أحمد:</em><s></s></div><div class="bl"><em>مسؤول النادي:</em><s></s></div></div></div>
+    <div class="fl"><i>6</i>ختام المقابلة.</div>
+  </div>
+  <div class="side22">
+    <button class="bookbtn" style="position:relative;align-self:center" data-book="p154"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg>الكتاب المدرسي - ص154</button>
+    <div class="panel navy keys"><h4>أدوات السؤال المفتوح</h4><div class="ws"><span>كيف</span><span>لماذا</span><span>ما أبرز</span></div></div>
+    <div class="panel navy bonus"><b>تحدٍّ إضافي</b>سؤال متابعة مرتبط بإجابة الضيف.</div>
+  </div>
+</section>
+
+<!-- ======================= الشريحة 23 — نموذج المقابلة المتكاملة ======================= -->
+<section class="slide" data-n="24" data-eval="تقويم الأداء" data-page="ص154" data-steps="3" data-reset="1" data-strat="تمثيل الأدوار" data-skill="التواصل الشفهي">
+  <img class="bg" src="assets/bg/Interview_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/icons/two_mics.png" alt="">نموذج المقابلة المتكاملة</div>
+  <img class="cast23" src="assets/bayan/pose_interview.png" alt="" style="left:50px;bottom:100px;height:540px">
+  <span class="chip dark" style="position:absolute;right:70px;top:182px;z-index:5">نموذج مقترح للإجابة</span>
+  <div class="script" style="top:236px">
+    <div class="ln q stp" data-s="1"><div class="who">أحمد</div><div class="tx">كيف تسهم التقنية في تطوير التعليم في المدرسة؟</div></div>
+    <div class="ln stp" data-s="1"><div class="who">مسؤول النادي التقني</div><div class="tx">تساعد الطلاب على البحث عن المعلومات وتنمية مهاراتهم، وتجعل التعلم أكثر تنوعًا وتفاعلًا.</div></div>
+    <div class="ln q stp" data-s="2"><div class="who">أحمد</div><div class="tx">ما أبرز المشروعات التي يقدمها النادي التقني؟</div></div>
+    <div class="ln stp" data-s="2"><div class="who">مسؤول النادي التقني</div><div class="tx">يقدم النادي مشروعات في الروبوتات التعليمية والتطبيقات الذكية، ويشجع الطلاب على الإبداع والابتكار.</div></div>
+    <div class="ln fin stp" data-s="3"><div class="who" style="background:var(--gold-grad);color:var(--navy)">ختام المقابلة (من الكتاب)</div><div class="tx">لقد أمتعتنا بهذه الإجابات، أشكر لك تكرمك بالإجابة في صراحة وروح طيبة.</div></div>
+  </div>
+  <button class="bookbtn" style="left:64px;top:96px" data-book="p154"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg>الكتاب المدرسي - ص154</button>
+  <button class="btn mar stepbtn" style="left:1000px;bottom:104px"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg>إظهار</button>
+</section>
+
+<!-- ======================= الشريحة 24 — غرفة الأخبار ======================= -->
+<section class="slide" data-n="25" data-strat="التعلم التعاوني" data-eval="تكويني" data-skill="التحليل والاستنتاج والإبداع" data-reset="1">
+  <img class="bg" src="assets/bg/Newsroom.jpg" alt="">
+  <span class="linkchip" style="left:50%;transform:translateX(-50%);top:78px;z-index:6">الربط: الوطن والحياة الواقعية</span>
+  <div id="nscreens"></div>
+  <div class="nmodal" id="nmodal"><div class="nbox" id="nbox"></div></div>
+</section>
+
+<!-- ======================= الشريحة 25 — إعلامية محترفة أم مبتدئة؟ ======================= -->
+<section class="slide" data-n="26" data-eval="ختامي" data-skill="التحليل والتقويم والتبرير" data-reset="1" data-strat="التعلم باللعب">
+  <img class="bg" src="assets/bg/Interview_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon" style="font-size:42px"><img src="assets/ui/badge_pro.png" alt="">إعلامية محترفة أم مبتدئة؟</div>
+  <div class="panel gamecard" id="gcard"><img id="gimg" src="" alt=""><div class="cap"><span id="gcap"></span></div></div>
+  <div class="choices">
+    <button class="choice pro" data-v="pro"><img src="assets/ui/badge_pro.png" alt="">إعلامية محترفة</button>
+    <button class="choice nov" data-v="nov"><img src="assets/ui/badge_novice.png" alt="">إعلامية مبتدئة</button>
+    <div class="panel fbk stp" id="gfb"><div class="ic"><img id="gfbi" src="assets/ui/ok.png" alt=""></div><div><span id="gfbt"></span><small id="gfbs"></small></div></div>
+  </div>
+  <div class="dots" id="gdots"></div>
+  <div class="layer" style="right:70px;top:752px;width:800px;display:flex;justify-content:center;gap:20px;z-index:21">
+    <button class="btn sm navy" id="gretry"><svg viewBox="0 0 24 24"><use href="#i-replay"/></svg>إعادة المحاولة</button>
+    <button class="btn sm mar" id="gnext">الموقف التالي<svg viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
+  </div>
+  <img class="cheer25 stp" id="gcheer" src="assets/bayan/pose_cheer.png" alt="">
+</section>
+
+<!-- ======================= الشريحة 26 — سؤال إعلامية المستقبل ======================= -->
+<section class="slide" data-n="27" data-eval="ختامي شفهي" data-skill="التفكير الإبداعي وصياغة الأسئلة" data-steps="1" data-reset="1" data-strat="السؤال المفتوح">
+  <img class="bg" src="assets/bg/Broadcast_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/icons/target.png" alt="">سؤال إعلامية المستقبل</div>
+  <div class="panel fq" style="top:186px"><div class="qtxt">لو أتيحت لكِ فرصة إجراء مقابلة مع مديرة المدرسة، فما السؤال المفتوح الذي ستوجهينه إليها؟</div></div>
+  <div class="crit26" style="top:420px">
+    <div class="cr"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>وضوح السؤال</div>
+    <div class="cr"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>ارتباطه بموضوع مناسب</div>
+    <div class="cr"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>إتاحة مساحة للإجابة والتفصيل</div>
+    <div class="cr"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>احترام الضيف</div>
+  </div>
+  <div class="exs stp" data-s="1" style="top:580px">
+    <div class="panel ex">ما أبرز المبادرات التي تطمحين إلى تنفيذها في مدرستنا؟</div>
+    <div class="panel ex">كيف يمكن للطالبات المشاركة في تطوير البيئة المدرسية؟</div>
+    <div class="panel ex">ما النصائح التي تقدمينها لطالبات الصف السادس قبل انتقالهن إلى المرحلة المتوسطة؟</div>
+  </div>
+  <button class="btn mar stepbtn" style="bottom:106px"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg>أمثلة</button>
+</section>
+
+<!-- ======================= الشريحة 27 — مهمتك الإعلامية القادمة ======================= -->
+<section class="slide" data-n="28" data-strat="التعلم الذاتي" data-skill="التسجيل والتواصل الشفهي">
+  <img class="bg" src="assets/bg/Interview_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="ribbon"><img src="assets/icons/voice_notebook.png" alt="">مهمتك الإعلامية القادمة</div>
+  <img class="hwimg bigicon" src="assets/ui/recorder.png" alt="" style="left:110px;top:262px;width:430px">
+  <div class="panel hw" style="right:70px;top:188px;width:880px">مقابلة شفهية قصيرة مع أحد أفراد الأسرة، أو مع مديرة المدرسة بعد الاستئذان، <span class="hl">مسجّلة صوتيًا</span>، مع مراعاة عناصر المقابلة وآداب الحوار.</div>
+  <div class="hwlist" style="top:550px;width:880px;right:70px">
+    <div class="hwi"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>افتتاح مناسب</div>
+    <div class="hwi"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>أسئلة واضحة وهادفة</div>
+    <div class="hwi"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>حسن الاستماع</div>
+    <div class="hwi"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>ختام بالشكر</div>
+  </div>
+</section>
+
+<!-- ======================= الشريحة 28 — بطاقة الخروج ======================= -->
+<section class="slide" data-n="29" data-eval="التقويم الذاتي" data-reset="1" data-strat="تذكرة الخروج" data-skill="التأمل الذاتي">
+  <img class="bg" src="assets/bg/Broadcast_Studio.jpg" alt=""><div class="shade"></div>
+  <div class="exitq" style="top:112px"><div class="qtxt">كيف تقيمين فهمك للدرس؟</div></div>
+  <div class="ticket" style="top:300px"><img id="exitimg" src="assets/ui/clip_progress.png" alt=""></div>
+  <div class="panel closing" style="top:640px"><div class="rv"><div class="cover"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div class="ans">الحوار الناجح يبدأ بسؤال هادف، ويستمر بإنصات واحترام.</div></div></div>
+</section>
+
+<!-- ======================= واجهة التحكم ======================= -->
+<header id="topbar">
+  <div class="grp">
+    <button class="ibtn fsz" id="btnFontUp" aria-label="تكبير الخط">A<sup>+</sup></button>
+    <button class="ibtn fsz" id="btnFontDown" aria-label="تصغير الخط">A<sup>&minus;</sup></button>
+    <button class="ibtn" id="btnMenu" aria-label="فقرات الحصة"><svg viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+    <button class="ibtn" id="btnHome" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg></button>
+  </div>
+  <div class="grp">
+    <button class="ibtn hide" id="btnReset" aria-label="إعادة النشاط"><svg viewBox="0 0 24 24"><use href="#i-replay"/></svg></button>
+    <button class="ibtn" id="btnFull" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><use href="#i-full"/></svg></button>
+    <div class="counter" id="counter"></div>
+  </div>
+</header>
+<footer id="stratbar">
+  <button class="nbtn" id="btnPrev" aria-label="السابق"><svg viewBox="0 0 24 24"><use href="#i-prev"/></svg></button>
+  <div id="strat"></div>
+  <button class="nbtn" id="btnNext" aria-label="التالي"><svg viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
+</footer>
+<div id="scrim"></div>
+<aside id="menu"><button class="ibtn close" id="menuClose"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button><h3>على الهواء</h3><div class="tag">فقرات الحصة</div><div id="menuBody"></div></aside>
+
+<div id="book"><div class="bx">
+  <div class="bh"><h3 id="bookTitle"></h3><div class="grp"><button class="ibtn" id="bkIn"><svg viewBox="0 0 24 24"><use href="#i-zin"/></svg></button><button class="ibtn" id="bkOut"><svg viewBox="0 0 24 24"><use href="#i-zout"/></svg></button><button class="ibtn" id="bkX"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div></div>
+  <div class="bb" id="bookBody"></div>
+</div></div>
+
+</div><!-- /stage -->
+</div><!-- /app -->
+<script src="script.js"></script>
+</body>
+</html>
